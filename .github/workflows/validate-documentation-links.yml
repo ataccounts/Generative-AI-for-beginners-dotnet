@@ -16,7 +16,10 @@ permissions:
 
 jobs:
   check-broken-paths:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners are never used (Aaron 2026-12-25): this job runs only when the
+    # CI_RUNNER repo variable names a self-hosted runner; with it unset the job is skipped.
+    if: ${{ vars.CI_RUNNER != '' }}
+    runs-on: ${{ vars.CI_RUNNER }}
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v3
@@ -31,7 +34,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   check-urls-locale:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners are never used (Aaron 2026-12-25): this job runs only when the
+    # CI_RUNNER repo variable names a self-hosted runner; with it unset the job is skipped.
+    if: ${{ vars.CI_RUNNER != '' }}
+    runs-on: ${{ vars.CI_RUNNER }}
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v3
@@ -46,7 +52,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   check-broken-urls:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners are never used (Aaron 2026-12-25): this job runs only when the
+    # CI_RUNNER repo variable names a self-hosted runner; with it unset the job is skipped.
+    if: ${{ vars.CI_RUNNER != '' }}
+    runs-on: ${{ vars.CI_RUNNER }}
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v3
